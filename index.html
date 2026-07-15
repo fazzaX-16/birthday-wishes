@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Rakiba</title>
+  <style>
+    body { margin:0; font-family:'Amiri', serif; background:linear-gradient(#0b1d3a,#1a1a1a); color:#fff; overflow-x:hidden; }
+    header { background:#111; color:gold; padding:30px; text-align:center; font-size:3em; letter-spacing:3px; }
+    nav { width:260px; background:#222; position:fixed; top:0; bottom:0; padding:30px; overflow-y:auto; }
+    nav a { display:block; color:#fff; margin:20px 0; text-decoration:none; font-size:1.3em; transition:color 0.3s; }
+    nav a:hover { color:gold; transform:translateX(5px); }
+    section { margin-left:280px; padding:80px; min-height:100vh; border-bottom:1px solid #444; }
+    h2 { color:gold; font-size:2.2em; margin-bottom:30px; }
+
+    /* 3D Cake styling */
+    #cakeBox {
+      margin:auto; width:220px; height:220px;
+      background: radial-gradient(circle at 30% 30%, #ff99cc, #ff3366);
+      border-radius:50%; box-shadow: inset -10px -10px 30px rgba(0,0,0,0.3), 0 20px 40px rgba(255,215,0,0.6);
+      position:relative; transform: perspective(600px) rotateX(15deg);
+      transition:background 0.5s, transform 0.5s;
+    }
+    #cakeBox p { text-align:center; padding-top:90px; font-size:1.5em; color:#fff; }
+    #cutCakeBtn {
+      margin-top:30px; padding:15px 30px; font-size:1.2em;
+      background:gold; border:none; border-radius:10px; cursor:pointer;
+      box-shadow:0 0 15px #ffcc00; transition:transform 0.3s;
+    }
+    #cutCakeBtn:hover { transform:scale(1.1); }
+
+    /* Flower shower */
+    .flower {
+      position:fixed; font-size:28px;
+      animation: fallFlowers 4s linear forwards;
+      transform: perspective(600px) rotateY(20deg);
+    }
+    @keyframes fallFlowers {
+      from { transform:translateY(-50px) rotateX(0deg); opacity:1; }
+      to { transform:translateY(600px) rotateX(180deg); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>بسم الله الرحمن الرحيم</header>
+  <nav>
+    <a href="#hero">🏠 Home</a>
+    <a href="#cake">🎂 Cake</a>
+    <a href="#closing">✨ Blessings</a>
+  </nav>
+
+  <section id="hero">
+    <h1>🎂 Happy Birthday Rakiba!</h1>
+    <p>Welcome to your special birthday portal, crafted with love, duas, and joy.</p>
+  </section>
+
+  <section id="cake">
+    <h2>🎂 Cake Cutting Ceremony</h2>
+    <div id="cakeBox"><p>🍰 Cake</p></div>
+    <button id="cutCakeBtn">Cut the Cake 🎂</button>
+  </section>
+
+  <section id="closing">
+    <h2>Final Blessing</h2>
+    <p>🌙 Rakiba, may Allah grant you Jannah without reckoning, fill your heart with peace, and your life with joy.</p>
+  </section>
+
+  <script>
+    document.getElementById("cutCakeBtn").addEventListener("click", function(){
+      let cake = document.getElementById("cakeBox");
+      cake.style.background = "radial-gradient(circle at 30% 30%, #fff, #ffccff)";
+      cake.style.transform = "perspective(600px) rotateX(0deg) scale(0.9)";
+      cake.innerHTML = "<p style='padding-top:90px;font-size:1.5em;color:#333;'>🍴 Sliced!</p>";
+      alert("🎉 May Allah sweeten your life like this cake, Rakiba! 🌸");
+
+      // Flower shower
+      const flowers = ["🌸","🌹","🌺","🌼","💐"];
+      for(let i=0;i<30;i++){
+        let flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+        flower.style.left = Math.random()*window.innerWidth+"px";
+        flower.style.top = "-50px";
+        document.body.appendChild(flower);
+        setTimeout(()=>flower.remove(),4000);
+      }
+    });
+  </script>
+</body>
+</html>
